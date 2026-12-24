@@ -1,0 +1,6 @@
+{
+  "name": "PLATEGUARD AI",
+  "description": "Plateforme LAPI & OCR intelligente de gestion des accès véhicules, suivi des passages, visiteurs et supervision des barrières.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

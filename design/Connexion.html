@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — PLATEGUARD AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="44ef615b8c030e00===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#142B49',
+        'on-navy': '#FFFFFF',
+        'navy-hover': '#1B314F',
+        'navy-border': '#324867',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF0FF',
+        'on-primary-container': '#002A78',
+        'ai-teal': '#0D9488',
+        'on-ai-teal': '#1D1D1D',
+        'ai-teal-container': '#CCFBF1',
+        'on-ai-teal-container': '#005049',
+        'background': '#F1F5F9',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-container': '#F8FAFC',
+        'on-surface-variant': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'warning': '#F59E0B',
+        'on-warning': '#1E293B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'plate': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'plate-lg': ['24px', { lineHeight: '32px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'plate-md': ['14px', { lineHeight: '20px', letterSpacing: '0.8px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <main class="min-h-screen grid grid-cols-1 lg:grid-cols-12 items-stretch">
+    <!-- Panneau gauche : Formulaire de connexion -->
+    <section class="lg:col-span-5 bg-surface flex flex-col justify-center px-8 sm:px-14 py-12 border-r border-outline-variant">
+      <div class="w-full max-w-md mx-auto flex flex-col gap-8">
+        <!-- Logo PLATEGUARD AI -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-navy text-on-navy flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px] text-ai-teal-container" aria-hidden="true">shield</span>
+          </div>
+          <div>
+            <p class="font-headline text-title-md text-on-surface tracking-tight">PLATEGUARD AI</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Plateforme LAPI &amp; Contrôle d&#39;accès</p>
+          </div>
+        </div>
+
+        <!-- Titre et sous-titre -->
+        <div class="flex flex-col gap-2">
+          <h1 class="font-headline text-display-md text-on-surface text-balance" data-design-text-token="display-md">Bienvenue sur PlateGuard AI</h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">La gestion intelligente de vos accès véhicules</p>
+        </div>
+
+        <!-- Formulaire -->
+        <form onsubmit="event.preventDefault();" class="flex flex-col gap-5">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Adresse e-mail</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3" aria-hidden="true">mail</span>
+              <input type="email" required value="s.martin@horizon-industries.fr" placeholder="nom@entreprise.fr" class="w-full rounded border-outline bg-surface text-on-surface font-body text-body-md pl-10 pr-3 py-2.5 focus:border-primary focus:ring-primary">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Mot de passe</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3" aria-hidden="true">lock</span>
+              <input type="password" required value="••••••••••••" placeholder="Saisissez votre mot de passe" class="w-full rounded border-outline bg-surface text-on-surface font-body text-body-md pl-10 pr-3 py-2.5 focus:border-primary focus:ring-primary">
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface">Se souvenir de moi</span>
+            </label>
+            <a href="#mot-de-passe-oublie" class="font-label text-label-md text-primary hover:underline">Mot de passe oublié ?</a>
+          </div>
+
+          <a href="../tableau-de-bord/TableauDeBord.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-colors">
+            <span>Se connecter</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </form>
+
+        <p class="font-body text-body-sm text-on-surface-variant text-center">
+          Accès sécurisé chiffré TLS — Conforme RGPD
+        </p>
+      </div>
+    </section>
+
+    <!-- Panneau droit : Illustration moderne véhicule & reconnaissance de plaque -->
+    <section class="lg:col-span-7 bg-navy text-on-navy flex flex-col justify-center items-center p-10 lg:p-16">
+      <div class="max-w-xl w-full flex flex-col gap-6">
+        <div class="rounded-md overflow-hidden border border-navy-border bg-surface shadow-lg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQSBbDI5DMxStXehaS69j73h3zjtpiFb5fwGP7iXXT3jt1Qg4wA0nDG71yfOvgsdRyCmoAM-eWW-skVF2GEsDALL3A8E5177jPQLALILgBfMkJz7y_3DkmV0FB7wVcHUR9E4FokNI7grMeia0dz5DZBVcOCsXGVVXrwKZOZpjMBJwxeA6H0HC93_WEfi9PyiVkzDmaRlopApilVucnaFCl6Gqj4hubXgzQ-LhXIbDui_dO_xcpTGR2vooJMHg" alt="Illustration moderne d&#39;un véhicule analysé par un système de reconnaissance automatique de plaque" class="w-full h-[380px] object-cover" data-stitch-original-src="c595665ead79f514===../../images/login_illustration.jpg">
+        </div>
+        <div class="flex items-start gap-4 p-5 rounded-md bg-navy-hover border border-navy-border">
+          <div class="w-10 h-10 rounded bg-ai-teal-container text-on-ai-teal-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">center_focus_strong</span>
+          </div>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-navy">Reconnaissance OCR haute précision</h2>
+            <p class="font-body text-body-md text-on-navy/80 mt-1">Détection instantanée des plaques d&#39;immatriculation, contrôle automatisé des barrières et journalisation complète des entrées et sorties.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>

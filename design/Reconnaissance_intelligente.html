@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reconnaissance intelligente — PLATEGUARD AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="44ef615b8c030e00===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#142B49',
+        'on-navy': '#FFFFFF',
+        'navy-hover': '#1B314F',
+        'navy-border': '#324867',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF0FF',
+        'on-primary-container': '#002A78',
+        'ai-teal': '#0D9488',
+        'on-ai-teal': '#1D1D1D',
+        'ai-teal-container': '#CCFBF1',
+        'on-ai-teal-container': '#005049',
+        'background': '#F1F5F9',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-container': '#F8FAFC',
+        'on-surface-variant': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'warning': '#F59E0B',
+        'on-warning': '#1E293B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'plate': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'plate-lg': ['24px', { lineHeight: '32px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'plate-md': ['14px', { lineHeight: '20px', letterSpacing: '0.8px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Barre latérale gauche -->
+    <aside class="w-[260px] shrink-0 bg-navy text-on-navy min-h-screen flex flex-col justify-between border-r border-navy-border">
+      <div>
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-navy-border">
+          <div class="w-9 h-9 rounded bg-ai-teal-container text-on-ai-teal-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shield</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline text-title-md text-on-navy leading-tight tracking-tight" data-design-text-token="title-md">PLATEGUARD AI</p>
+            <p class="font-body text-body-sm text-on-navy/70 leading-tight" data-design-text-token="body-sm">Contrôle LAPI &amp; OCR</p>
+          </div>
+        </div>
+        <nav aria-label="Navigation principale" class="p-3 flex flex-col gap-1">
+          <a href="../tableau-de-bord/TableauDeBord.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy/85 hover:bg-navy-hover hover:text-on-navy font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md">Tableau de bord</span>
+          </a>
+          <a href="../reconnaissance-ia/ReconnaissanceIA.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">center_focus_strong</span>
+              <span data-design-text-token="label-lg">Reconnaissance IA</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded bg-ai-teal-container text-on-ai-teal-container font-label text-label-sm">IA</span>
+          </a>
+          <a href="../gestion-vehicules/GestionVehicules.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy/85 hover:bg-navy-hover hover:text-on-navy font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_car</span>
+            <span data-design-text-token="body-md">Gestion des véhicules</span>
+          </a>
+          <a href="../controle-acces/ControleAcces.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy/85 hover:bg-navy-hover hover:text-on-navy font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="body-md">Contrôle des accès</span>
+          </a>
+          <a href="../historique-passages/HistoriquePassages.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy/85 hover:bg-navy-hover hover:text-on-navy font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span data-design-text-token="body-md">Historique des passages</span>
+          </a>
+          <a href="../gestion-visiteurs/GestionVisiteurs.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy/85 hover:bg-navy-hover hover:text-on-navy font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md">Gestion des visiteurs</span>
+          </a>
+          <a href="../parametres/Parametres.html#utilisateurs" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy/85 hover:bg-navy-hover hover:text-on-navy font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="body-md">Utilisateurs</span>
+          </a>
+          <a href="../statistiques-analyses/StatistiquesAnalyses.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy/85 hover:bg-navy-hover hover:text-on-navy font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="body-md">Statistiques et analyses</span>
+          </a>
+          <a href="../parametres/Parametres.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-navy/85 hover:bg-navy-hover hover:text-on-navy font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md">Paramètres</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-4 border-t border-navy-border">
+        <div class="p-3 rounded bg-navy-hover flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-on-navy/80">Moteur LAPI v4.2</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-ai-teal-container text-on-ai-teal-container font-label text-label-sm">Actif</span>
+          </div>
+          <p class="font-body text-body-sm text-on-navy/70">4 caméras en ligne — Mode Entreprise</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Zone principale -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Barre supérieure -->
+      <header class="h-16 bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md shrink-0">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Reconnaissance intelligente</h1>
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative w-72 hidden md:block">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" placeholder="Rechercher une plaque, un véhicule..." aria-label="Rechercher" class="w-full rounded border-outline bg-surface-container text-on-surface font-body text-body-sm pl-9 pr-3 py-2 focus:border-primary focus:ring-primary">
+          </div>
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-error text-on-error font-label text-label-sm tabular-nums">3</span>
+          </button>
+          <div class="flex items-center gap-3 pl-3 border-l border-outline-variant">
+            <div class="text-right hidden sm:block">
+              <p class="font-label text-label-md text-on-surface leading-tight">Sophie Martin</p>
+              <p class="font-body text-body-sm text-on-surface-variant leading-tight">Groupe Horizon Industries</p>
+            </div>
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" aria-hidden="true">SM</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Barre d'outils d'importation + Sélecteur d'état de démonstration -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="simulateScan()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-ai-teal text-on-ai-teal font-label text-label-lg shadow-sm hover:opacity-95 transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+              <span>Prendre une photo</span>
+            </button>
+            <button type="button" onclick="simulateScan()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+              <span>Importer une image</span>
+            </button>
+            <button type="button" onclick="simulateScan()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+              <span>Importer une vidéo</span>
+            </button>
+          </div>
+
+          <!-- Sélecteur interactif des 3 états visuels -->
+          <div class="flex items-center gap-2 bg-surface-container p-1 rounded border border-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant px-2">Simuler un état :</span>
+            <button type="button" onclick="setState(&#39;authorized&#39;)" class="px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm hover:opacity-90">Autorisé</button>
+            <button type="button" onclick="setState(&#39;unauthorized&#39;)" class="px-2.5 py-1 rounded-sm bg-error-container text-on-error-container font-label text-label-sm hover:opacity-90">Non autorisé</button>
+            <button type="button" onclick="setState(&#39;uncertain&#39;)" class="px-2.5 py-1 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm hover:opacity-90">Incertain</button>
+          </div>
+        </section>
+
+        <!-- Grille principale : Aperçu + Cadre de détection | Résultat OCR -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Colonne gauche : Zone d'importation & Aperçu avec cadre de détection -->
+          <article class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-ai-teal" aria-hidden="true">center_focus_strong</span>
+                <h2 class="font-headline text-headline-md text-on-surface">Aperçu et détection LAPI</h2>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ai-teal-container text-on-ai-teal-container font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-ai-teal inline-block" aria-hidden="true"></span>
+                Vision par ordinateur active
+              </span>
+            </header>
+
+            <!-- Image véhicule avec cadre de détection superposé -->
+            <div class="relative rounded-md overflow-hidden border border-outline-variant bg-navy">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFJKG3JvCQ983XFcUHaJ_obO-A9AkFUreZcTYSqZg75M-F8ZcGjUHUTDf6gVraF7Ev9_a47iFDTMNItNjb2dvLfNKy12D1sbZrynsX2SC_P_HjYnnbwc18zqEssdaQeWb0MCPsDtrXbTYYNDawrZvPb_35wSAeN9eNd-f473srVcOSTjEZ1fTDN0G-YG1VGbT03vWOqEb1BE2iDqMo6XfYMbhsBtwq60goa4SZ0aQKhaT1pp1ziGMw_ybMqUK4uJ4" alt="Capture caméra du véhicule à l&#39;entrée nord" class="w-full h-[360px] object-cover" data-stitch-original-src="1565387dd4d406b1===../../images/vehicle_plate_capture.jpg">
+
+              <!-- Overlay de chargement lors du scan -->
+              <div id="scan-loading" hidden class="absolute inset-0 bg-navy/80 flex flex-col items-center justify-center gap-3 text-on-navy">
+                <span class="material-symbols-outlined text-[40px] text-ai-teal-container animate-spin" aria-hidden="true">progress_activity</span>
+                <p class="font-label text-label-lg">Analyse OCR et vérification d&#39;autorisation en cours...</p>
+              </div>
+
+              <!-- Cadre de détection autour de la plaque -->
+              <div id="plate-bbox" class="absolute bottom-14 left-1/2 -translate-x-1/2 border-2 border-ai-teal bg-ai-teal/15 rounded-sm px-4 py-2 flex flex-col items-center">
+                <span class="px-2 py-0.5 rounded-sm bg-ai-teal text-on-ai-teal font-label text-label-sm mb-1">Plaque détectée • OCR 98,7 %</span>
+                <div class="w-40 h-9 border-2 border-dashed border-on-navy/80 rounded-sm"></div>
+              </div>
+            </div>
+
+            <!-- Zone glisser-déposer compacte -->
+            <div class="border-2 border-dashed border-outline rounded-md p-4 bg-surface-container flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">cloud_upload</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Glissez-déposez une image ou une séquence vidéo ici</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Formats acceptés : JPG, PNG, MP4, MOV (max. 50 Mo)</p>
+                </div>
+              </div>
+              <button type="button" onclick="simulateScan()" class="px-3 py-1.5 rounded bg-surface border border-outline font-label text-label-md text-on-surface hover:bg-background">Parcourir</button>
+            </div>
+          </article>
+
+          <!-- Colonne droite : Résultat de la reconnaissance (3 états) -->
+          <article class="lg:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface">Résultat de l&#39;analyse</h2>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">ID #ANPR-9482</span>
+            </header>
+
+            <!-- Bannière d'état (VERT / ROUGE / ORANGE) -->
+            <div id="status-banner" role="status" class="p-4 rounded-md bg-success-container text-on-success-container border border-success/30 flex items-start gap-3">
+              <span id="status-icon" class="material-symbols-outlined text-[24px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+              <div>
+                <p id="status-title" class="font-label text-label-lg">Plaque reconnue – Véhicule autorisé</p>
+                <p id="status-desc" class="font-body text-body-sm mt-0.5">Véhicule enregistré dans la liste blanche permanente. Ouverture automatique autorisée.</p>
+              </div>
+            </div>
+
+            <!-- Plaque extraite -->
+            <div class="p-4 rounded-md bg-surface-container border border-outline-variant flex items-center justify-between">
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">Immatriculation extraite</p>
+                <p id="extracted-plate" class="font-plate text-plate-lg text-on-surface tabular-nums mt-1">GH-482-KL</p>
+              </div>
+              <div class="text-right">
+                <p class="font-label text-label-sm text-on-surface-variant">Confiance OCR</p>
+                <p id="ocr-confidence" class="font-headline text-headline-lg text-on-ai-teal-container bg-ai-teal-container px-2.5 py-0.5 rounded tabular-nums mt-1">98,7 %</p>
+              </div>
+            </div>
+
+            <!-- Détails techniques -->
+            <dl class="divide-y divide-outline-variant border-y border-outline-variant">
+              <div class="py-3 flex items-center justify-between gap-4">
+                <dt class="font-body text-body-md text-on-surface-variant">Type de véhicule</dt>
+                <dd id="vehicle-type" class="font-label text-label-md text-on-surface">SUV / Berline — Peugeot 3008</dd>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-4">
+                <dt class="font-body text-body-md text-on-surface-variant">Date et heure</dt>
+                <dd class="font-label text-label-md text-on-surface tabular-nums">24/12/2026 — 09:42:18</dd>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-4">
+                <dt class="font-body text-body-md text-on-surface-variant">Caméra source</dt>
+                <dd class="font-label text-label-md text-on-surface">Entrée Nord — Voie 01</dd>
+              </div>
+              <div class="py-3 flex items-center justify-between gap-4">
+                <dt class="font-body text-body-md text-on-surface-variant">Propriétaire identifié</dt>
+                <dd id="vehicle-owner" class="font-label text-label-md text-on-surface">Claire Moreau (Direction Technique)</dd>
+              </div>
+            </dl>
+
+            <!-- Zone de vérification manuelle (affichée en état incertain ou sur demande) -->
+            <div id="manual-verify-box" hidden class="p-4 rounded-md bg-warning-container/60 border border-warning/40 flex flex-col gap-3">
+              <p class="font-label text-label-md text-on-warning-container">Correction ou validation manuelle</p>
+              <div class="flex items-center gap-2">
+                <input type="text" value="FG-892-TR" aria-label="Corriger la plaque" class="flex-1 rounded border-outline bg-surface text-on-surface font-plate text-plate-md px-3 py-2">
+                <button type="button" onclick="setState(&#39;authorized&#39;)" class="px-3 py-2 rounded bg-success text-on-success font-label text-label-md">Autoriser</button>
+                <button type="button" onclick="setState(&#39;unauthorized&#39;)" class="px-3 py-2 rounded bg-error text-on-error font-label text-label-md">Refuser</button>
+              </div>
+            </div>
+
+            <!-- Actions principales -->
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+              <button type="button" onclick="setState(&#39;authorized&#39;)" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_open</span>
+                <span>Valider le passage</span>
+              </button>
+              <button type="button" onclick="document.getElementById(&#39;manual-verify-box&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                <span>Vérifier</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Historique des dernières reconnaissances -->
+        <section class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+          <header class="px-gutter-lg py-4 border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Historique des dernières reconnaissances</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Mise à jour en temps réel</span>
+          </header>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant font-label text-label-md">Horodatage</th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant font-label text-label-md">Plaque extraite</th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant font-label text-label-md">Confiance OCR</th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant font-label text-label-md">Type de véhicule</th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant font-label text-label-md">État de reconnaissance</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container">
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant tabular-nums">24/12/2026 09:42:18</td>
+                  <td class="px-4 py-3"><span class="font-plate text-plate-md text-on-surface bg-surface-container border border-outline-variant px-2 py-0.5 rounded-sm tabular-nums">GH-482-KL</span></td>
+                  <td class="px-4 py-3 font-label text-label-md text-on-ai-teal-container tabular-nums">98,7 %</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface">SUV (Peugeot 3008)</td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                      Plaque reconnue – Véhicule autorisé
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container">
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant tabular-nums">24/12/2026 09:38:04</td>
+                  <td class="px-4 py-3"><span class="font-plate text-plate-md text-on-surface bg-surface-container border border-outline-variant px-2 py-0.5 rounded-sm tabular-nums">FG-892-TR</span></td>
+                  <td class="px-4 py-3 font-label text-label-md text-on-warning-container tabular-nums">72,4 %</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface">Utilitaire léger</td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                      Reconnaissance incertaine – Vérification nécessaire
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container">
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant tabular-nums">24/12/2026 09:31:55</td>
+                  <td class="px-4 py-3"><span class="font-plate text-plate-md text-on-surface bg-surface-container border border-outline-variant px-2 py-0.5 rounded-sm tabular-nums">KX-104-PL</span></td>
+                  <td class="px-4 py-3 font-label text-label-md text-on-ai-teal-container tabular-nums">97,8 %</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface">Berline</td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">cancel</span>
+                      Plaque reconnue – Véhicule non autorisé
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function simulateScan() {
+      var loader = document.getElementById('scan-loading');
+      loader.removeAttribute('hidden');
+      setTimeout(function() {
+        loader.setAttribute('hidden', '');
+      }, 900);
+    }
+
+    function setState(mode) {
+      var banner = document.getElementById('status-banner');
+      var icon = document.getElementById('status-icon');
+      var title = document.getElementById('status-title');
+      var desc = document.getElementById('status-desc');
+      var plate = document.getElementById('extracted-plate');
+      var conf = document.getElementById('ocr-confidence');
+      var owner = document.getElementById('vehicle-owner');
+      var verifyBox = document.getElementById('manual-verify-box');
+
+      if (mode === 'authorized') {
+        banner.className = 'p-4 rounded-md bg-success-container text-on-success-container border border-success/30 flex items-start gap-3';
+        icon.textContent = 'check_circle';
+        title.textContent = 'Plaque reconnue – Véhicule autorisé';
+        desc.textContent = 'Véhicule enregistré dans la liste blanche permanente. Ouverture automatique autorisée.';
+        plate.textContent = 'GH-482-KL';
+        conf.textContent = '98,7 %';
+        conf.className = 'font-headline text-headline-lg text-on-ai-teal-container bg-ai-teal-container px-2.5 py-0.5 rounded tabular-nums mt-1';
+        owner.textContent = 'Claire Moreau (Direction Technique)';
+        verifyBox.setAttribute('hidden', '');
+      } else if (mode === 'unauthorized') {
+        banner.className = 'p-4 rounded-md bg-error-container text-on-error-container border border-error/30 flex items-start gap-3';
+        icon.textContent = 'cancel';
+        title.textContent = 'Plaque reconnue – Véhicule non autorisé';
+        desc.textContent = 'Aucune autorisation active trouvée pour cette immatriculation. Barrière maintenue fermée.';
+        plate.textContent = 'KX-104-PL';
+        conf.textContent = '97,8 %';
+        conf.className = 'font-headline text-headline-lg text-on-ai-teal-container bg-ai-teal-container px-2.5 py-0.5 rounded tabular-nums mt-1';
+        owner.textContent = 'Inconnu (Hors base)';
+        verifyBox.setAttribute('hidden', '');
+      } else {
+        banner.className = 'p-4 rounded-md bg-warning-container text-on-warning-container border border-warning/40 flex items-start gap-3';
+        icon.textContent = 'warning';
+        title.textContent = 'Reconnaissance incertaine – Vérification nécessaire';
+        desc.textContent = 'Le score OCR est inférieur au seuil de 85 %. Veuillez contrôler visuellement la plaque.';
+        plate.textContent = 'FG-892-TR';
+        conf.textContent = '72,4 %';
+        conf.className = 'font-headline text-headline-lg text-on-warning-container bg-warning-container px-2.5 py-0.5 rounded tabular-nums mt-1';
+        owner.textContent = 'À confirmer';
+        verifyBox.removeAttribute('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

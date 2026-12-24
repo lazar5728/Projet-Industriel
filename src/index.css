@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #142B49;
+  --color-on-navy: #FFFFFF;
+  --color-navy-hover: #1B314F;
+  --color-navy-border: #324867;
+  --color-primary: #2563EB;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #EEF0FF;
+  --color-on-primary-container: #002A78;
+  --color-ai-teal: #0D9488;
+  --color-on-ai-teal: #1D1D1D;
+  --color-ai-teal-container: #CCFBF1;
+  --color-on-ai-teal-container: #005049;
+  --color-background: #F1F5F9;
+  --color-on-background: #1E293B;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #1E293B;
+  --color-surface-container: #F8FAFC;
+  --color-on-surface-variant: #64748B;
+  --color-outline: #CBD5E1;
+  --color-outline-variant: #E2E8F0;
+  --color-success: #16A34A;
+  --color-on-success: #272727;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-error: #DC2626;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FEE2E2;
+  --color-on-error-container: #7F1D1D;
+  --color-warning: #F59E0B;
+  --color-on-warning: #1E293B;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+
+  --font-display: "Inter", sans-serif;
+  --font-headline: "Inter", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-plate: "Spline Sans Mono", monospace;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-page-margin: 24px;
+
+  --text-display-md: 28px;
+  --text-display-md--line-height: 36px;
+  --text-display-md--letter-spacing: -0.5px;
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.3px;
+  --text-headline-md: 18px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 22px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-plate-lg: 24px;
+  --text-plate-lg--line-height: 32px;
+  --text-plate-lg--letter-spacing: 1.5px;
+  --text-plate-md: 14px;
+  --text-plate-md--line-height: 20px;
+  --text-plate-md--letter-spacing: 0.8px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="datetime-local"],
+input[type="date"],
+select,
+textarea {
+  border-width: 1px;
+  border-style: solid;
+}

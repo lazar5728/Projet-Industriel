@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reconnaissance IA (Mobile) — PLATEGUARD AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="44ef615b8c030e00===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#142B49',
+        'on-navy': '#FFFFFF',
+        'navy-hover': '#1B314F',
+        'navy-border': '#324867',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF0FF',
+        'on-primary-container': '#002A78',
+        'ai-teal': '#0D9488',
+        'on-ai-teal': '#1D1D1D',
+        'ai-teal-container': '#CCFBF1',
+        'on-ai-teal-container': '#005049',
+        'background': '#F1F5F9',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-container': '#F8FAFC',
+        'on-surface-variant': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'warning': '#F59E0B',
+        'on-warning': '#1E293B',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'plate': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'plate-lg': ['24px', { lineHeight: '32px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'plate-md': ['14px', { lineHeight: '20px', letterSpacing: '0.8px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col pb-20">
+    <!-- Barre supérieure compacte -->
+    <header class="h-14 bg-navy text-on-navy px-4 flex items-center justify-between gap-2 sticky top-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded bg-ai-teal-container text-on-ai-teal-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">center_focus_strong</span>
+        </div>
+        <div>
+          <p class="font-headline text-label-lg text-on-navy leading-none">Reconnaissance IA</p>
+          <p class="font-body text-body-sm text-on-navy/75 leading-tight">Capture &amp; OCR mobile</p>
+        </div>
+      </div>
+      <span class="px-2 py-0.5 rounded-full bg-ai-teal-container text-on-ai-teal-container font-label text-label-sm">IA Active</span>
+    </header>
+
+    <main class="p-4 flex flex-col gap-4">
+      <!-- Interface de capture photo bien visible -->
+      <div class="relative rounded-md overflow-hidden border border-outline-variant bg-navy">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFJKG3JvCQ983XFcUHaJ_obO-A9AkFUreZcTYSqZg75M-F8ZcGjUHUTDf6gVraF7Ev9_a47iFDTMNItNjb2dvLfNKy12D1sbZrynsX2SC_P_HjYnnbwc18zqEssdaQeWb0MCPsDtrXbTYYNDawrZvPb_35wSAeN9eNd-f473srVcOSTjEZ1fTDN0G-YG1VGbT03vWOqEb1BE2iDqMo6XfYMbhsBtwq60goa4SZ0aQKhaT1pp1ziGMw_ybMqUK4uJ4" alt="Aperçu caméra mobile" class="w-full h-52 object-cover" data-stitch-original-src="1565387dd4d406b1===../../images/vehicle_plate_capture.jpg">
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 border-2 border-ai-teal bg-navy/90 rounded-sm px-3 py-1">
+          <span class="font-label text-label-sm text-on-navy">Plaque détectée • 98,7 %</span>
+        </div>
+      </div>
+
+      <!-- Boutons tactiles larges -->
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" class="flex items-center justify-center gap-2 py-3.5 px-3 rounded-md bg-ai-teal text-on-ai-teal font-label text-label-md shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+          <span>Prendre photo</span>
+        </button>
+        <button type="button" class="flex items-center justify-center gap-2 py-3.5 px-3 rounded-md bg-primary text-on-primary font-label text-label-md shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          <span>Importer image</span>
+        </button>
+      </div>
+
+      <!-- Carte résultat OCR -->
+      <article class="bg-surface border border-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-3">
+        <div role="status" class="p-3 rounded bg-success-container text-on-success-container flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">check_circle</span>
+          <p class="font-label text-label-md">Plaque reconnue – Véhicule autorisé</p>
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded bg-surface-container border border-outline-variant">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant">Plaque extraite</p>
+            <p class="font-plate text-plate-lg text-on-surface tabular-nums">GH-482-KL</p>
+          </div>
+          <div class="text-right">
+            <p class="font-label text-label-sm text-on-surface-variant">Confiance</p>
+            <p class="font-headline text-title-md text-on-ai-teal-container bg-ai-teal-container px-2 py-0.5 rounded tabular-nums">98,7 %</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-body-sm">
+          <div class="p-2.5 rounded bg-surface-container">
+            <p class="text-on-surface-variant">Véhicule</p>
+            <p class="font-label text-on-surface mt-0.5">Peugeot 3008</p>
+          </div>
+          <div class="p-2.5 rounded bg-surface-container">
+            <p class="text-on-surface-variant">Horodatage</p>
+            <p class="font-label text-on-surface tabular-nums mt-0.5">24/12 09:42</p>
+          </div>
+        </div>
+
+        <button type="button" class="w-full py-3 rounded-md bg-primary text-on-primary font-label text-label-lg">
+          Valider l&#39;ouverture
+        </button>
+      </article>
+    </main>
+
+    <!-- Menu de navigation inférieur -->
+    <nav aria-label="Navigation mobile" class="fixed bottom-0 inset-x-0 h-16 bg-surface border-t border-outline-variant grid grid-cols-4 z-30">
+      <a href="../tableau-de-bord-mobile/TableauDeBordMobile.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-body text-body-sm">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+        <span>Accueil</span>
+      </a>
+      <a href="../reconnaissance-ia-mobile/ReconnaissanceIAMobile.html" class="flex flex-col items-center justify-center gap-0.5 text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">center_focus_strong</span>
+        <span>Scanner IA</span>
+      </a>
+      <a href="../controle-acces-mobile/ControleAccesMobile.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-body text-body-sm">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+        <span>Accès</span>
+      </a>
+      <a href="../gestion-vehicules/GestionVehicules.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-body text-body-sm">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">directions_car</span>
+        <span>Véhicules</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>
